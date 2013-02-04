@@ -1,5 +1,4 @@
 Warning: NOT TESTED !
-=====================
 
 Rexster Configuration
 =====================
