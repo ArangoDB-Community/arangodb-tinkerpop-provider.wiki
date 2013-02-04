@@ -1,0 +1,1 @@
+Welcome to the blueprints-arangodb-graph wiki!
