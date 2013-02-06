@@ -120,3 +120,9 @@ gremlin> v.out('knows').filter{it.age > 30}.out('created').name
 ==>lop
 gremlin>
 ```
+Creating a new Graph;
+```
+gremlin> g2 = new ArangoDBGraph("localhost", 8529, "MyFirstGraph", "vertexCollection1", "edgeCollection1");
+==>arangodbgraph[{"_id":"_graphs\/MyFirstGraph","_rev":"173592354","_key":"MyFirstGraph","vertices":"vertexCollection1","edges":"edgeCollection1"}]
+
+```
