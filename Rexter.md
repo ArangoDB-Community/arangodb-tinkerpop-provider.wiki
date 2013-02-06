@@ -25,3 +25,5 @@ To deploy:
 
 * Start ArangoDB
 * Start Rexster (see [Getting Started](https://github.com/tinkerpop/rexster/wiki/Getting-Started))
+
+This will create the ArangoDB graph `arangodb-rexter-graph`, the vertex collection `arangodb-rexter-graph-vertices` and the edge collection `arangodb-rexter-graph-edges`.
