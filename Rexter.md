@@ -1,5 +1,3 @@
-Warning: NOT TESTED !
-
 Rexster Configuration
 =====================
 
@@ -8,7 +6,8 @@ Rexster Configuration
 To deploy:
 
 * Build with `mvn clean install`
-* Copy the `target/blueprints-arangodb-graph-x.y.z-jar-with-dependencies.jar` to the `REXSTER_HOME/ext` directory.
+* Copy the `target/blueprints-arangodb-graph-x.y.z-jar-with-dependencies.jar` and to the `REXSTER_HOME/ext` directory.
+* Copy the `httpclient-x.y.z.jar` and `httpcore-x.y.z.jar` to the `REXSTER_HOME/ext` directory.
 * Edit the `rexster.xml` file to include a configuration (see also [Rexster Configuration](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration) for ArangoDB as follows:
 
 ```text
@@ -16,7 +15,8 @@ To deploy:
     <graph-name>arangodb-rexter-graph</graph-name>
     <graph-type>com.tinkerpop.blueprints.impls.arangodb.util.ArangoDBConfiguration</graph-type>
     <properties>
-      <vertex-name>arangodb-rexter-graph-edges</vertex-name>
+      <graph-name>arangodb-rexter-graph</graph-name>
+      <vertex-name>arangodb-rexter-graph-vertices</vertex-name>
       <edge-name>arangodb-rexter-graph-edges</edge-name>
       <host>localhost</host>
       <port>8529</port>
