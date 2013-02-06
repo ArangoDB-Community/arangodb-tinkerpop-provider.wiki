@@ -7,7 +7,6 @@ To deploy:
 
 * Build with `mvn clean install`
 * Copy the `target/blueprints-arangodb-graph-x.y.z-jar-with-dependencies.jar` and to the `REXSTER_HOME/ext` directory.
-* Copy the `httpclient-x.y.z.jar` and `httpcore-x.y.z.jar` to the `REXSTER_HOME/ext` directory.
 * Edit the `rexster.xml` file to include a configuration (see also [Rexster Configuration](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration) for ArangoDB as follows:
 
 ```text
