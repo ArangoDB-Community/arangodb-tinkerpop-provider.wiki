@@ -11,7 +11,7 @@ To deploy:
 
 ```text
   <graph>
-    <graph-name>arangodbgraph</graph-name>
+    <graph-name>arangodb</graph-name>
     <graph-type>com.tinkerpop.blueprints.impls.arangodb.util.ArangoDBConfiguration</graph-type>
     <properties>
       <graph-name>arangodb-rexter-graph</graph-name>
