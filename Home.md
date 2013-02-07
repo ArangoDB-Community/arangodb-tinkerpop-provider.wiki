@@ -45,17 +45,19 @@ Apache Maven 3.0.4 (r1232337; 2012-01-17 09:44:56+0100)
 Maven home: /tmp/apache-maven-3.0.4
 Java version: ...
 ```
+Start [ArangoDB](http://www.arangodb.org) on localhost port 8529. Please check [Installation Manual](http://www.arangodb.org/manuals/current/InstallManual.html) for installation and compilation instructions.
+
 Make a local clone of the blueprints-arangodb-graph repository:
 ```
 user:/tmp> git clone https://github.com/triAGENS/blueprints-arangodb-graph.git 
-Cloning into 'blueprints-arangodb-graph'...
+Cloning into blueprints-arangodb-graph...
 remote: Counting objects: 210, done.
 remote: Compressing objects: 100% (118/118), done.
 remote: Total 210 (delta 74), reused 178 (delta 43)
 Receiving objects: 100% (210/210), 74.94 KiB, done.
 Resolving deltas: 100% (74/74), done.
 ```
-Go into the created directory and build with `mvn clean install`
+Go into the created directory and build with `mvn clean install` of `mvn clean install -Dmaven.test.skip=true`
 ```
 user:/tmp> cd blueprints-arangodb-graph/
 user:/tmp/blueprints-arangodb-graph> mvn clean install
@@ -65,6 +67,7 @@ user:/tmp/blueprints-arangodb-graph> mvn clean install
 [INFO] Building Blueprints-ArangoDB-Graph 1.0.3-SNAPSHOT
 [INFO] ------------------------------------------------------------------------
 ```
+
 
 ## More
 <ul><li><a href="wiki/Gremlin">Gremlin</a></li><li><a href="wiki/Rexter">Rexter</a></li></ul>
