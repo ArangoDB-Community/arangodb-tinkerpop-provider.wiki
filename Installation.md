@@ -41,6 +41,13 @@ user:/tmp/blueprints-arangodb-graph> mvn clean install
 [INFO] Building Blueprints-ArangoDB-Graph 1.0.3-SNAPSHOT
 [INFO] ------------------------------------------------------------------------
 ....
+INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 22.259s
+[INFO] Finished at: Thu Feb 07 14:15:14 CET 2013
+[INFO] Final Memory: 39M/492M
+[INFO] ------------------------------------------------------------------------
 ```
 After that you can find the created JAR files in the target directory:
 ```
