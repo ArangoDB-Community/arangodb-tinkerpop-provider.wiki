@@ -40,6 +40,7 @@ user:/tmp/blueprints-arangodb-graph> mvn clean install
 [INFO] ------------------------------------------------------------------------
 [INFO] Building Blueprints-ArangoDB-Graph 1.0.3-SNAPSHOT
 [INFO] ------------------------------------------------------------------------
+....
 ```
 After that you can find the created JAR files in the target directory:
 ```
