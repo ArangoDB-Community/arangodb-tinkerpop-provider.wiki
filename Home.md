@@ -27,19 +27,25 @@ try {
 }
 ```
 ## Dowloading and Installing for Beginners
-Install Apache Maven (example for OpenSUSE)
-
+Download [Apache Maven](http://maven.apache.org/) if not installed and unpack the package:
 ```
-user:/tmp> zypper install ...
+user:/tmp> unzip apache-maven-3.0.4-bin.zip
+Archive:  apache-maven-3.0.4-bin.zip
+   creating: apache-maven-3.0.4/
 ...
+```
+Add the maven binary path to $PATH:
+```
+user:/tmp> export PATH=/tmp/apache-maven-3.0.4/bin/:$PATH
+```
+Run "mvn --version" to verify that it is correctly installed.
+```
 user:/tmp> mvn --version
-/usr/lib64/jvm/java
-Apache Maven X.Y.Z (rNON-CANONICAL_2012-01-26_16-52_abuild; 2012-01-26 17:52:20+0100)
-Java version: 1.X.Y
-...
+Apache Maven 3.0.4 (r1232337; 2012-01-17 09:44:56+0100)
+Maven home: /tmp/apache-maven-3.0.4
+Java version: ...
 ```
-
-
+Make a local clone of the blueprints-arangodb-graph repository:
 ```
 user:/tmp> git clone https://github.com/triAGENS/blueprints-arangodb-graph.git 
 Cloning into 'blueprints-arangodb-graph'...
@@ -48,12 +54,17 @@ remote: Compressing objects: 100% (118/118), done.
 remote: Total 210 (delta 74), reused 178 (delta 43)
 Receiving objects: 100% (210/210), 74.94 KiB, done.
 Resolving deltas: 100% (74/74), done.
-
-user:/tmp> cd blueprints-arangodb-graph/
-user:/tmp/blueprints-arangodb-graph>
 ```
-
-
+Go into the created directory and build with `mvn clean install`
+```
+user:/tmp> cd blueprints-arangodb-graph/
+user:/tmp/blueprints-arangodb-graph> mvn clean install
+[INFO] Scanning for projects...
+[INFO]                                                                         
+[INFO] ------------------------------------------------------------------------
+[INFO] Building Blueprints-ArangoDB-Graph 1.0.3-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+```
 
 ## More
 <ul><li><a href="wiki/Gremlin">Gremlin</a></li><li><a href="wiki/Rexter">Rexter</a></li></ul>
