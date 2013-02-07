@@ -1,4 +1,4 @@
-## Dowloading and installing blueprints-arangodb-graph
+## Apache Maven
 Download [Apache Maven](http://maven.apache.org/) if not installed and unpack the package:
 ```
 user:/tmp> unzip apache-maven-3.0.4-bin.zip
@@ -17,8 +17,10 @@ Apache Maven 3.0.4 (r1232337; 2012-01-17 09:44:56+0100)
 Maven home: /tmp/apache-maven-3.0.4
 Java version: ...
 ```
+## ArangoDB
 Start [ArangoDB](http://www.arangodb.org) on localhost port 8529. Please check [Installation Manual](http://www.arangodb.org/manuals/current/InstallManual.html) for installation and compilation instructions.
 
+## blueprints-arangodb-graph
 Make a local clone of the blueprints-arangodb-graph repository:
 ```
 user:/tmp> git clone https://github.com/triAGENS/blueprints-arangodb-graph.git 
