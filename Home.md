@@ -57,7 +57,7 @@ remote: Total 210 (delta 74), reused 178 (delta 43)
 Receiving objects: 100% (210/210), 74.94 KiB, done.
 Resolving deltas: 100% (74/74), done.
 ```
-Go into the created directory and build with `mvn clean install` of `mvn clean install -Dmaven.test.skip=true`
+Go into the created directory and build with `mvn clean install` or `mvn clean install -Dmaven.test.skip=true` (to skip the unit tests)
 ```
 user:/tmp> cd blueprints-arangodb-graph/
 user:/tmp/blueprints-arangodb-graph> mvn clean install
@@ -67,7 +67,14 @@ user:/tmp/blueprints-arangodb-graph> mvn clean install
 [INFO] Building Blueprints-ArangoDB-Graph 1.0.3-SNAPSHOT
 [INFO] ------------------------------------------------------------------------
 ```
-
+After that you can find the created JAR files in the target directory:
+```
+user:/tmp/blueprints-arangodb-graph> > ls target/*jar
+target/blueprints-arangodb-graph-1.0.3-SNAPSHOT.jar
+target/blueprints-arangodb-graph-1.0.3-SNAPSHOT-javadoc.jar
+target/blueprints-arangodb-graph-1.0.3-SNAPSHOT-jar-with-dependencies.jar
+target/blueprints-arangodb-graph-1.0.3-SNAPSHOT-sources.jar
+```
 
 ## More
 <ul><li><a href="wiki/Gremlin">Gremlin</a></li><li><a href="wiki/Rexter">Rexter</a></li></ul>
