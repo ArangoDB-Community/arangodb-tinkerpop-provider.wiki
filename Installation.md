@@ -18,7 +18,7 @@ Maven home: /tmp/apache-maven-3.0.4
 Java version: ...
 ```
 ## ArangoDB
-Start [ArangoDB](http://www.arangodb.org) on localhost port 8529. Please check [Installation Manual](http://www.arangodb.org/manuals/current/InstallManual.html) for installation and compilation instructions.
+Start [ArangoDB](http://www.arangodb.org) (Version 1.2.0 or later) on localhost port 8529. Please check [Installation Manual](http://www.arangodb.org/manuals/current/InstallManual.html) for installation and compilation instructions.
 
 ## blueprints-arangodb-graph
 Make a local clone of the blueprints-arangodb-graph repository:
