@@ -14,9 +14,9 @@ To deploy:
     <graph-name>arangodb</graph-name>
     <graph-type>com.tinkerpop.blueprints.impls.arangodb.utils.ArangoDBConfiguration</graph-type>
     <properties>
-      <graph-name>arangodb-rexter-graph</graph-name>
-      <vertex-name>arangodb-rexter-graph-vertices</vertex-name>
-      <edge-name>arangodb-rexter-graph-edges</edge-name>
+      <graph-name>arangodb-rexster-graph</graph-name>
+      <vertex-name>arangodb-rexster-graph-vertices</vertex-name>
+      <edge-name>arangodb-rexster-graph-edges</edge-name>
       <host>localhost</host>
       <port>8529</port>
     </properties>
@@ -26,4 +26,4 @@ To deploy:
 * Start ArangoDB
 * Start Rexster (see [Getting Started](https://github.com/tinkerpop/rexster/wiki/Getting-Started))
 
-This will create the ArangoDB graph `arangodb-rexter-graph`, the vertex collection `arangodb-rexter-graph-vertices` and the edge collection `arangodb-rexter-graph-edges`.
+This will create the ArangoDB graph `arangodb-rexster-graph`, the vertex collection `arangodb-rexster-graph-vertices` and the edge collection `arangodb-rexster-graph-edges`.
