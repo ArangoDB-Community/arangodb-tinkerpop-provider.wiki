@@ -13,7 +13,8 @@ try {
   ArangoDBConfiguration configuration = new ArangoDBConfiguration();
   configuration.setHost("localhost");
   configuration.setPort(8529);
-  // configuration.setDb("myTestDB");
+  // use the default database or configure a different database
+  // by: configuration.setDb("myTestDB");
 
   // create a ArangoDB graph
   ArangoDBGraph graph = new ArangoDBGraph(configuration, graphName, vertices, edges);
