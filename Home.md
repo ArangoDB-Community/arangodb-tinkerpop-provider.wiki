@@ -9,8 +9,14 @@ try {
   String vertices = "MyVerticesCollection";
   String edges = "MyEdgesCollection";
 
-  // cleate a ArangoDB graph
-  ArangoDBGraph graph = new ArangoDBGraph("localhost", 8529, graphName, vertices, edges);
+  // create a connection configuration
+  ArangoDBConfiguration configuration = new ArangoDBConfiguration();
+  configuration.setHost("localhost");
+  configuration.setPort(8529);
+  // configuration.setDb("myTestDB");
+
+  // create a ArangoDB graph
+  ArangoDBGraph graph = new ArangoDBGraph(configuration, graphName, vertices, edges);
   			
   // create two vertices
   Vertex v1 = graph.addVertex("v1");
