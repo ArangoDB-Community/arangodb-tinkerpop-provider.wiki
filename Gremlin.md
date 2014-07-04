@@ -12,7 +12,9 @@ To deploy:
 * Import ArangoDB graph module
 
 ```
-abrandt:~/gremlin-groovy-2.2.0> bin/gremlin.sh 
+abrandt:~/gremlin-2.5.0/gremlin-groovy> cp blueprints-arangodb-graph-1.0.9-jar-with-dependencies.jar ./target/gremlin-groovy-2.5.0-standalone/lib
+
+abrandt:~/gremlin-2.5.0/gremlin-groovy> bin/gremlin.sh 
 
          \,,,/
          (o o)
