@@ -122,10 +122,25 @@ gremlin> v.out('knows').filter{it.age > 30}.out('created').name
 ==>lop
 gremlin>
 ```
-Create or get a Graph:
+Create or get a Graph ('_system' database):
 ```
 gremlin> g2 = new ArangoDBGraph("localhost", 8529, "MyFirstGraph", "vertexCollection1", "edgeCollection1");
 ==>arangodbgraph[{"_id":"_graphs\/MyFirstGraph","_rev":"173592354","_key":"MyFirstGraph","vertices":"vertexCollection1","edges":"edgeCollection1"}]
+
+```
+Create or get a Graph (not 'system' database):
+```
+gremlin> import com.tinkerpop.blueprints.impls.arangodb.client.*
+==>import com.tinkerpop.gremlin.*
+...
+==>import com.tinkerpop.blueprints.impls.arangodb.*
+==>import com.tinkerpop.blueprints.impls.arangodb.client.*
+
+gremlin> configuration = new ArangoDBConfiguration("localhost", 8529);
+==>com.tinkerpop.blueprints.impls.arangodb.client.ArangoDBConfiguration@4bc803ed
+
+remlin> g3 = new ArangoDBGraph(configuration, "MyFirstGraph", "vertexCollection1", "edgeCollection1");
+==>arangodbgraph[{"_id":"_graphs\/MyFirstGraph","_rev":"173598462","_key":"MyFirstGraph","vertices":"vertexCollection1","edges":"edgeCollection1"}]
 
 ```
 
