@@ -4,15 +4,13 @@
 
 ## Example ArangoDBGraph
 ```
-try {
   String graphName = "MyFirstGraph";
   String vertices = "MyVerticesCollection";
   String edges = "MyEdgesCollection";
 
   // create a connection configuration
-  ArangoDBConfiguration configuration = new ArangoDBConfiguration();
-  configuration.setHost("localhost");
-  configuration.setPort(8529);
+  ArangoDBConfiguration configuration = new ArangoDBConfiguration("localhost", 8529);
+
   // use the default database or configure a different database
   // by: configuration.setDb("myTestDB");
 
@@ -28,10 +26,7 @@ try {
 
   // close the graph
   graph.shutdown();
-} catch (ArangoDBGraphException e) {
-  e.printStackTrace();
-  fail(e.getMessage());
-}
+
 ```
 
 ## More
@@ -40,4 +35,3 @@ try {
 <li><a href="wiki/Gremlin">Gremlin</a></li>
 <li><a href="wiki/Rexster">Rexster</a></li>
 </ul>
-
