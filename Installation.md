@@ -18,12 +18,12 @@ Maven home: /tmp/apache-maven-3.0.4
 Java version: ...
 ```
 ## ArangoDB
-Start [ArangoDB](http://www.arangodb.org) (Version 1.2.0 or later) on localhost port 8529. Please check [Installation Manual](http://www.arangodb.org/manuals/current/InstallManual.html) for installation and compilation instructions.
+Start [ArangoDB](http://www.arangodb.org) (Version 2.5.4 or later) on localhost port 8529. Please check [Installation Manual](http://www.arangodb.org/manuals/current/InstallManual.html) for installation and compilation instructions.
 
 ## blueprints-arangodb-graph
 Make a local clone of the blueprints-arangodb-graph repository:
 ```
-user:/tmp> git clone https://github.com/triAGENS/blueprints-arangodb-graph.git 
+user:/tmp> git clone https://github.com/arangodb/blueprints-arangodb-graph.git 
 Cloning into blueprints-arangodb-graph...
 remote: Counting objects: 210, done.
 remote: Compressing objects: 100% (118/118), done.
@@ -38,7 +38,7 @@ user:/tmp/blueprints-arangodb-graph> mvn clean install
 [INFO] Scanning for projects...
 [INFO]                                                                         
 [INFO] ------------------------------------------------------------------------
-[INFO] Building Blueprints-ArangoDB-Graph 1.0.3-SNAPSHOT
+[INFO] Building Blueprints-ArangoDB-Graph 1.0.10-SNAPSHOT
 [INFO] ------------------------------------------------------------------------
 ....
 INFO] ------------------------------------------------------------------------
@@ -52,8 +52,8 @@ INFO] ------------------------------------------------------------------------
 After that you can find the created JAR files in the target directory:
 ```
 user:/tmp/blueprints-arangodb-graph> ls target/*jar
-target/blueprints-arangodb-graph-1.0.3-SNAPSHOT.jar
-target/blueprints-arangodb-graph-1.0.3-SNAPSHOT-javadoc.jar
-target/blueprints-arangodb-graph-1.0.3-SNAPSHOT-jar-with-dependencies.jar
-target/blueprints-arangodb-graph-1.0.3-SNAPSHOT-sources.jar
+target/blueprints-arangodb-graph-1.0.10-SNAPSHOT.jar
+target/blueprints-arangodb-graph-1.0.10-SNAPSHOT-javadoc.jar
+target/blueprints-arangodb-graph-1.0.10-SNAPSHOT-jar-with-dependencies.jar
+target/blueprints-arangodb-graph-1.0.10-SNAPSHOT-sources.jar
 ```
