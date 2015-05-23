@@ -9,7 +9,7 @@ To deploy:
 * Copy the `target/blueprints-arangodb-graph-x.y.z-jar-with-dependencies.jar` and to the `REXSTER_HOME/ext` directory.
 * Edit the `rexster.xml` file to include a configuration (see also [Rexster Configuration](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration) for ArangoDB as follows:
 
-```text
+```xml
   <graph>
     <graph-name>arangodb</graph-name>
     <graph-type>com.arangodb.blueprints.utils.ArangoDBConfiguration</graph-type>
