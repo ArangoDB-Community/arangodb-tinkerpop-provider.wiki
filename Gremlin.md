@@ -36,7 +36,7 @@ gremlin> import com.arangodb.blueprints.*
 gremlin>
 ```
 
-### load example graph and execute some examples
+### Load example graph and execute some examples
 ```
 gremlin> g = ArangoDBGraphFactory.createArangoDBGraph(); 
 ==>arangodbgraph[{"_id":"_graphs\/factory_graph","_rev":"166317858","_key":"factory_graph","vertices":"factory_vertices","edges":"factory_edges"}]
@@ -132,13 +132,15 @@ gremlin> v.out('knows').filter{it.age > 30}.out('created').name
 ==>lop
 gremlin>
 ```
-Create or get a Graph ('_system' database):
+
+### Create a new Graph in '_system' database:
 ```
 gremlin> g2 = new ArangoDBGraph("localhost", 8529, "MyFirstGraph", "vertexCollection1", "edgeCollection1");
 ==>arangodbgraph[{"name":"MyFirstGraph","vertices":"vertexCollection1","edges":"edgeCollection1"}]
 
 ```
-Create or get a Graph (not 'system' database):
+
+### Create a Graph with configuration object:
 ```
 gremlin> import com.arangodb.blueprints.client.*
 ==>import com.tinkerpop.gremlin.*
@@ -149,7 +151,7 @@ gremlin> import com.arangodb.blueprints.client.*
 gremlin> configuration = new ArangoDBConfiguration("localhost", 8529);
 ==>com.arangodb.blueprints.client.ArangoDBConfiguration@4bc803ed
 
-remlin> g3 = new ArangoDBGraph(configuration, "MyFirstGraph", "vertexCollection1", "edgeCollection1");
+gremlin> g3 = new ArangoDBGraph(configuration, "MyFirstGraph", "vertexCollection1", "edgeCollection1");
 ==>arangodbgraph[{"name":"MyFirstGraph","vertices":"vertexCollection1","edges":"edgeCollection1"}]
 
 ```
