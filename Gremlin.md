@@ -25,11 +25,11 @@ gremlin> import com.arangodb.blueprints.*
 ==>import com.tinkerpop.pipes.util.structures.*
 ==>import com.tinkerpop.gremlin.Tokens.T
 ==>import com.tinkerpop.gremlin.groovy.*
-==>import com.tinkerpop.blueprints.impls.arangodb.*
+==>import com.arangodb.blueprints.*
 gremlin> // load example graph
 gremlin> g = ArangoDBGraphFactory.createArangoDBGraph(); 
 ==>arangodbgraph[{"_id":"_graphs\/factory_graph","_rev":"166317858","_key":"factory_graph","vertices":"factory_vertices","edges":"factory_edges"}]
-==>class com.tinkerpop.blueprints.impls.arangodb.ArangoDBGraph
+==>class com.arangodb.blueprints.ArangoDBGraph
 gremlin>
 gremlin> // lets look at all the vertices
 gremlin> g.V
@@ -130,14 +130,14 @@ gremlin> g2 = new ArangoDBGraph("localhost", 8529, "MyFirstGraph", "vertexCollec
 ```
 Create or get a Graph (not 'system' database):
 ```
-gremlin> import com.tinkerpop.blueprints.impls.arangodb.client.*
+gremlin> import com.arangodb.blueprints.client.*
 ==>import com.tinkerpop.gremlin.*
 ...
-==>import com.tinkerpop.blueprints.impls.arangodb.*
-==>import com.tinkerpop.blueprints.impls.arangodb.client.*
+==>import com.arangodb.blueprints.*
+==>import com.arangodb.blueprints.client.*
 
 gremlin> configuration = new ArangoDBConfiguration("localhost", 8529);
-==>com.tinkerpop.blueprints.impls.arangodb.client.ArangoDBConfiguration@4bc803ed
+==>com.arangodb.blueprints.client.ArangoDBConfiguration@4bc803ed
 
 remlin> g3 = new ArangoDBGraph(configuration, "MyFirstGraph", "vertexCollection1", "edgeCollection1");
 ==>arangodbgraph[{"_id":"_graphs\/MyFirstGraph","_rev":"173598462","_key":"MyFirstGraph","vertices":"vertexCollection1","edges":"edgeCollection1"}]
