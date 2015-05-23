@@ -1,24 +1,31 @@
-Gremlin Configuration
-=====================
+# Gremlin Configuration
 
 [Gremlin](http://gremlin.tinkerpop.com) is a domain specific language for traversing property graphs. Gremlin makes use of Pipes to perform complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
 
-To deploy:
+## Using ArangoDB with Gremlin
 
-* Build with `mvn clean install`
+* Build _blueprints-arangodb-graph_ with `mvn clean install`
 * Copy the `target/blueprints-arangodb-graph-x.y.z-jar-with-dependencies.jar` and to the `GREMLIN_HOME/lib` directory.
 * Start ArangoDB
 * Start Gremlin (see [Getting Started](https://github.com/tinkerpop/gremlin/wiki/Getting-Started))
 * Import ArangoDB graph module
 
+### Copy the JAR to Gremlin
 ```
 abrandt:~/gremlin-2.6.0/gremlin-groovy> cp blueprints-arangodb-graph-1.0.10-jar-with-dependencies.jar ./target/gremlin-groovy-2.6.0-standalone/lib
+```
 
+### Start Gremlin
+```
 abrandt:~/gremlin-2.6.0/gremlin-groovy> bin/gremlin.sh 
 
          \,,,/
          (o o)
 -----oOOo-(_)-oOOo-----
+```
+
+### Import the JAR to Gremlin
+```
 gremlin> import com.arangodb.blueprints.*
 ==>import com.tinkerpop.gremlin.*
 ...
@@ -26,7 +33,11 @@ gremlin> import com.arangodb.blueprints.*
 ==>import com.tinkerpop.gremlin.Tokens.T
 ==>import com.tinkerpop.gremlin.groovy.*
 ==>import com.arangodb.blueprints.*
-gremlin> // load example graph
+gremlin>
+```
+
+### load example graph and execute some examples
+```
 gremlin> g = ArangoDBGraphFactory.createArangoDBGraph(); 
 ==>arangodbgraph[{"_id":"_graphs\/factory_graph","_rev":"166317858","_key":"factory_graph","vertices":"factory_vertices","edges":"factory_edges"}]
 gremlin>
@@ -142,4 +153,3 @@ remlin> g3 = new ArangoDBGraph(configuration, "MyFirstGraph", "vertexCollection1
 ==>arangodbgraph[{"name":"MyFirstGraph","vertices":"vertexCollection1","edges":"edgeCollection1"}]
 
 ```
-
