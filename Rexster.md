@@ -12,7 +12,7 @@ To deploy:
 ```text
   <graph>
     <graph-name>arangodb</graph-name>
-    <graph-type>com.tinkerpop.blueprints.impls.arangodb.utils.ArangoDBConfiguration</graph-type>
+    <graph-type>com.arangodb.blueprints.utils.ArangoDBConfiguration</graph-type>
     <properties>
       <graph-name>arangodb-rexster-graph</graph-name>
       <vertex-name>arangodb-rexster-graph-vertices</vertex-name>
@@ -20,6 +20,11 @@ To deploy:
       <host>localhost</host>
       <port>8529</port>
     </properties>
+    <extensions>
+      <allows>
+        <allow>tp:gremlin</allow>
+      </allows>
+    </extensions>
   </graph>
 ```
 
