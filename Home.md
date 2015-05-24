@@ -3,30 +3,29 @@
 **blueprints-arangodb-graph** is an implementation of the [Blueprints](http://blueprints.tinkerpop.com) API for [ArangoDB](http://www.arangodb.org).
 
 ## Example ArangoDBGraph
-```
-  String graphName = "MyFirstGraph";
-  String vertices = "MyVerticesCollection";
-  String edges = "MyEdgesCollection";
+```java
+String graphName = "MyFirstGraph";
+String vertices = "MyVerticesCollection";
+String edges = "MyEdgesCollection";
 
-  // create a connection configuration
-  ArangoDBConfiguration configuration = new ArangoDBConfiguration("localhost", 8529);
+// create a connection configuration
+ArangoDBConfiguration configuration = new ArangoDBConfiguration("localhost", 8529);
 
-  // use the default database or configure a different database
-  // by: configuration.setDb("myTestDB");
+// use the default database or configure a different database
+// by: configuration.setDb("myTestDB");
 
-  // create a ArangoDB graph
-  ArangoDBGraph graph = new ArangoDBGraph(configuration, graphName, vertices, edges);
+// create a ArangoDB graph
+ArangoDBGraph graph = new ArangoDBGraph(configuration, graphName, vertices, edges);
   			
-  // create two vertices
-  Vertex v1 = graph.addVertex("v1");
-  Vertex v2 = graph.addVertex("v2");
+// create two vertices
+Vertex v1 = graph.addVertex("v1");
+Vertex v2 = graph.addVertex("v2");
 
-  // create edge
-  Edge e1 = graph.addEdge("e1", v1, v2, "knows");
+// create edge
+Edge e1 = graph.addEdge("e1", v1, v2, "knows");
 
-  // close the graph
-  graph.shutdown();
-
+// close the graph
+graph.shutdown();
 ```
 
 ## More
