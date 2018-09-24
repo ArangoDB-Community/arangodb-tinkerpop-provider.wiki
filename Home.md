@@ -1,31 +1,65 @@
-![ArangoDB-Logo](https://www.arangodb.org/wp-content/uploads/2012/10/logo_arangodb_transp.png)
+![ArangoDB-Logo](https://docs.arangodb.com/assets/arangodb_logo_2016_inverted.png)
 
-**blueprints-arangodb-graph** is an implementation of the [Blueprints](http://blueprints.tinkerpop.com) API for [ArangoDB](http://www.arangodb.org).
+**tinkerpop-arangodb-provider** is an implementation of the [Tinkerpop3 OLTP Provider](http://tinkerpop.apache.org/docs/3.3.3/dev/provider/#_provider_documentation) API for [ArangoDB](http://www.arangodb.org).
 
-## Example ArangoDBGraph
+## Using ArangoDBGraph via the Tinkerpop API
+This example is based on the Tinkerpop documentation ([Creating a graph](http://tinkerpop.apache.org/docs/3.3.3/tutorials/getting-started/#_creating_a_graph)):
+
 ```java
-String graphName = "MyFirstGraph";
-String vertices = "MyVerticesCollection";
-String edges = "MyEdgesCollection";
+ArangoDBConfigurationBuilder builder = new ArangoDBConfigurationBuilder();
+builder.graph("modern")
+    .withVertexCollection("software")
+    .withVertexCollection("person")
+    .withEdgeCollection("knows")
+    .withEdgeCollection("created")
+    .configureEdge("knows", "person", "person")
+    .configureEdge("created", "person", "software");
 
-// create a connection configuration
-ArangoDBConfiguration configuration = new ArangoDBConfiguration("localhost", 8529);
-
-// use the default database or configure a different database
-// by: configuration.setDb("myTestDB");
+// use the default database (and user:password) or configure a different database
+// builder.arangoHosts("172.168.1.10:4456")
+//     .arangoUser("stripe")
+//     .arangoPassword("gizmo")
 
 // create a ArangoDB graph
-ArangoDBGraph graph = new ArangoDBGraph(configuration, graphName, vertices, edges);
-  			
-// create two vertices
-Vertex v1 = graph.addVertex("v1");
-Vertex v2 = graph.addVertex("v2");
+Graph graph = GraphFactory.open(conf);
+GraphTraversalSource gts = new GraphTraversalSource(graph);
 
-// create edge
-Edge e1 = graph.addEdge("e1", v1, v2, "knows");
+// Clone to avoid setup time
+GraphTraversalSource g = gts.clone();
+// Add vertices
+Vertex v1 = g.addV("person").property(T.id, 1).property("name", "marko").property("age", 29).next();
+g = gts.clone();
+Vertex v2 = g.addV("software").property(T.id, 3).property("name", "lop").property("lang", "java").next();
+
+// Add edges
+g = gts.clone();
+Edge e1 = g.addEd("created").from(v1).to(v2).property(T.id, 9).property("weight", 0.4).next();
+
+// Graph traversal 
+// Find "marko" in the graph
+g = gts.clone();
+Vertex rv = g.V().has('name','marko').next();
+assert v1 == rv;
+
+// Walk along the "created" edges to "software" vertices
+g = gts.clone();
+Edge re = g.V().has('name','marko').outE('created').next();
+assert re == e1;
+
+g = gts.clone();
+rv = g.V().has('name','marko').outE('created').inV().next();
+// If the edge is irrelevant
+// rv = g.V().has('name','marko').out('created').next();
+assert rv == v2;
+
+
+// Select the "name" property of the "software" vertices
+g = gts.clone();
+String name = g.V().has('name','marko').out('created').values('name').next();
+assert name.equals("lop");
 
 // close the graph
-graph.shutdown();
+graph.close();
 ```
 
 ## More
