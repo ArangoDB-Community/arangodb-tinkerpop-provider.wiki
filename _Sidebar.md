@@ -1,3 +1,3 @@
-[General information](wiki/Home)
+[General information](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki)
 
-[Gremlin Console](wiki/Gremlin)
+[Gremlin Console](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Gremlin)
