@@ -1,6 +1,6 @@
 ![ArangoDB-Logo](https://docs.arangodb.com/assets/arangodb_logo_2016_inverted.png)
 
-**tinkerpop-arangodb-provider** is an implementation of the [Tinkerpop3 OLTP Provider](http://tinkerpop.apache.org/docs/3.3.3/dev/provider/#_provider_documentation) API for [ArangoDB](http://www.arangodb.org).
+**arangodb-tinkerpop-provider** is an implementation of the [Tinkerpop3 OLTP Provider](http://tinkerpop.apache.org/docs/3.3.3/dev/provider/#_provider_documentation) API for [ArangoDB](http://www.arangodb.org).
 
 ## Maven
 
@@ -19,7 +19,7 @@ To add the provider to your project with maven, you must add the following depen
 
 The same coordinates can be used with Gradle. The current version of the provider works with ArangoDB 3 and the ArangoDB Java driver 4.6.0. 
 
-### Adding Sonatype repository
+### Adding Sonatype repository (needed for snapshot versions)
 
 The easiest way is to add a repository entry to your pom:
 
@@ -108,5 +108,5 @@ graph.close();
 
 ## More
 <ul>
-<li><a href="wiki/Gremlin Console">Gremlin</a></li>
+<li><a href="wiki/Gremlin">Gremlin Console</a></li>
 </ul>
