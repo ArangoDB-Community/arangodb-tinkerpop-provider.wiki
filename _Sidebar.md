@@ -1,3 +1,3 @@
-[General information](../../wiki/Home)
+[General information](wiki/Home)
 
-[Gremlin Console](../../wiki/Home)
+[Gremlin Console](wiki/Gremlin)
