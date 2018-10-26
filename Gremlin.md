@@ -1,17 +1,17 @@
 # Gremlin Configuration
 
-[Gremlin](http://tinkerpop.apache.org/docs/3.3.3/tutorials/getting-started/) is a domain specific language for traversing property graphs. Gremlin makes use of Pipes to perform complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
+[Gremlin](http://tinkerpop.apache.org/docs/3.3.3/tutorials/getting-started/) is a domain specific language for traversing property graphs. This language has application in the areas of graph query, analysis, and manipulation.
 
 
 ## Using ArangoDB with the Gremlin Console
 
-The ArangoDB Tinkerpopo Provider includes support for the Gremlin console out of the box. The console provides an easy way to start learning the Gremlin language, to support your application development, etc.; you can find more information about it [here](http://tinkerpop.apache.org/docs/3.3.3/tutorials/the-gremlin-console/). 
+The ArangoDB TinkerPop Provider includes support for the Gremlin Console out of the box. The console provides an easy way to start learning the Gremlin language, to support your application development, etc.; you can find more information about it [here](http://tinkerpop.apache.org/docs/3.3.3/tutorials/the-gremlin-console/). 
 
 ### Prerequisites
 
-You need to download the Gremlin console from [here](http://tinkerpop.apache.org). The console is a java application and both Windows (.bat) and Unix(.sh) scripts are provided in the bin folder to start-up the console. 
+You need to download the Gremlin Console from [here](http://tinkerpop.apache.org). The console is a java application and both Windows (.bat) and Unix(.sh) scripts are provided in the `bin` folder to start-up the console. 
 
-### Start Gremlin
+### Start Gremlin Console
 
 ```
 $ apache-tinkerpop-gremlin-console $ bin/gremlin.sh 
@@ -61,7 +61,7 @@ gremlin> :plugin use tinkerpop.arangodb
 To load an ArangoDBGraph you need an Apache Commons Configuration. The easiest way to have this is to load a properties file with the configuration values. If we create/have a properties files, e.g. `/some/path/arango.properties` with the following content (assuming the appropriate DB and user exists in ArangoDB):
 
 ```
-gremlin.arangodb.conf.graph.name = Tinkerpop Graph
+gremlin.arangodb.conf.graph.name = TinkerPop Graph
 gremlin.arangodb.conf.graph.db = tinkerpop
 gremlin.arangodb.conf.arangodb.user = gremlin
 gremlin.arangodb.conf.arangodb.password = gremlin
@@ -79,4 +79,4 @@ g = ArangoDBGraph.open(c)
 From there you can use the console to query and modify the graph. 
 
 
-**Note:** The same conditions on the ArangoDB graph apply as if using the provider from Java, that is, if the graph does not exist a new one will be created, if the vertex and edge information is empty the default "vertex" and "edge" colllections will be used (with fully connected graph), etc. 
+**Note:** The same conditions on the ArangoDB graph apply as if using the provider from Java, that is, if the graph does not exist a new one will be created, if the vertex and edge information is empty the default "vertex" and "edge" collections will be used (with fully connected graph), etc. 
