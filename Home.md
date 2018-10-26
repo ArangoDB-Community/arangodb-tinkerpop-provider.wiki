@@ -1,8 +1,8 @@
 ![ArangoDB-Logo](https://docs.arangodb.com/assets/arangodb_logo_2016_inverted.png)
 
-**arangodb-tinkerpop-provider** is an implementation of the [Tinkerpop3 OLTP Provider](http://tinkerpop.apache.org/docs/3.3.3/dev/provider/#_provider_documentation) API for [ArangoDB](http://www.arangodb.org).
+**arangodb-tinkerpop-provider** is an implementation of the [Apache TinkerPop OLTP Provider](http://tinkerpop.apache.org/docs/3.3.3/dev/provider/#_provider_documentation) API for [ArangoDB](http://www.arangodb.org).
 
-## Maven
+## Apache Maven
 
 To add the provider to your project with maven, you must add the following dependency and let maven know about the Sonatype repository. 
 
@@ -40,11 +40,11 @@ For other use cases it might be better to add it to your general maven [settings
 
 ## Prerequisites
 
-Before using the provider via Java or the Gremlin console your ArangoDB instance must have been started. Also, make sure you create the appropriate databases and users you will use for the connection. Your machine must have network access to the machine in which the ArangoDB is running.
+Before using the provider via Java or the Gremlin Console your ArangoDB instance must have been started. Also, make sure you create the appropriate databases and users you will use for the connection. Your machine must have network access to the machine in which the ArangoDB is running.
 
 
-## Using ArangoDBGraph via the Tinkerpop API
-This example is based on the Tinkerpop documentation ([Creating a graph](http://tinkerpop.apache.org/docs/3.3.3/tutorials/getting-started/#_creating_a_graph)):
+## Using ArangoDBGraph via the TinkerPop API
+This example is based on the TinkerPop documentation ([Creating a graph](http://tinkerpop.apache.org/docs/3.3.3/tutorials/getting-started/#_creating_a_graph)):
 
 ```java
 ArangoDBConfigurationBuilder builder = new ArangoDBConfigurationBuilder();
@@ -82,24 +82,24 @@ Edge e1 = g.addEd("created").from(v1).to(v2).property(T.id, 9)
 // Graph traversal 
 // Find "marko" in the graph
 g = gts.clone();
-Vertex rv = g.V().has('name','marko').next();
+Vertex rv = g.V().has("name","marko").next();
 assert v1 == rv;
 
 // Walk along the "created" edges to "software" vertices
 g = gts.clone();
-Edge re = g.V().has('name','marko').outE('created').next();
+Edge re = g.V().has("name","marko").outE("created").next();
 assert re == e1;
 
 g = gts.clone();
-rv = g.V().has('name','marko').outE('created').inV().next();
+rv = g.V().has("name","marko").outE("created").inV().next();
 // If the edge is irrelevant
-// rv = g.V().has('name','marko').out('created').next();
+// rv = g.V().has("name","marko").out("created").next();
 assert rv == v2;
 
 
 // Select the "name" property of the "software" vertices
 g = gts.clone();
-String name = g.V().has('name','marko').out('created').values('name').next();
+String name = g.V().has("name","marko").out("created").values("name").next();
 assert name.equals("lop");
 
 // close the graph
