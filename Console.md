@@ -1,4 +1,4 @@
-# Gremlin Configuration
+# Gremlin Console
 
 [Gremlin](http://tinkerpop.apache.org/docs/3.3.3/tutorials/getting-started/) is a domain specific language for traversing property graphs. This language has application in the areas of graph query, analysis, and manipulation.
 
@@ -23,7 +23,9 @@ $ apache-tinkerpop-gremlin-console $ bin/gremlin.sh
 
 ### Installing ArangoDB Provider
 
-The easiest way to use the ArangoDB provider in the console is to install it from maven. For this, you can use the install command and provide the maven coordinates:  `install <groupId> <artifactId> <version>`. **Note:** Gremlin needs to know about the Sonatype repository, so for this use case you need to add it to your general maven [settings](https://maven.apache.org/guides/mini/guide-multiple-repositories.html).
+The easiest way to use the ArangoDB provider in the console is to install it from maven. For this, you can use the install command and provide the maven coordinates:  `install <groupId> <artifactId> <version>`.
+
+**Note:** If you want to use the snapshot versions, Gremlin needs to know about the Sonatype repository. For this use case you need to add the repository to your general maven [settings](https://maven.apache.org/guides/mini/guide-multiple-repositories.html).
 
 
 ```
