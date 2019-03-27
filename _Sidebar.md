@@ -2,4 +2,6 @@
 
 [Gremlin Console](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Console)
 
-[Implementation Details](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Differences)
+[Build Locally](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Build)
+
+[Differences](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Differences)
