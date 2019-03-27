@@ -7,7 +7,7 @@ To build locally you need to clone the repository to your machine, follow this [
 The ArangoDB TinkerPop Provider can be built locally via
 
 ```
-mvn clean install -DskipTests -Dgpg.skip=true
+mvn clean install -DskipTests
 ```
 
 **Note** that we skip tests since not ALL TinkerPop tests pass (failing ones are known to fail - there are some issues/discrepancies between the tests and how the ArangoDB provider is implemented).
@@ -22,14 +22,27 @@ For example, to only run the `GraphTest` class we can set it to `org.apache.tink
 
 Due to some incompatibilities between what TinkerPop expects form the provider and the ArangoDB implementation, there are some tests that fail. We list some of the known fails and a short description of why. This is not an exhaustive list.
 
-- **GraphTest**
-	- *shouldAddVertexWithUSerSuppliedStringId*: This is related to how ArangoDB manages docuements' IDs and keys. Implementation wise, in ArangoDB we are only allowed to manipulate the documents `key`, not its `id`. For this reason, providing a TinkerPop vertex id (`T.id`) actually sets the vertex's ArangoDB `key`. As a result, retreiving the vertex by the given id will fail.
-	- *shouldEvaluateConnectivityPatterns*: Same as above.
-- **PropertyTest**
-  ArangoDB does not store exact type information. So when storing an Integer in the DB, it will be retunred as a Long; value wise it is OK, but TinkerPop tests expect the exact type to be returned. We have added a workaround by storing the preceise value's type when storing the properties and then using this information to restore the value when queried. However, for collections and maps we are not storing the type of each element, so we get expected type discrepancies.
-  - *supportsSerializableValues*: Fails because the mocked class used is not serializable with VPack.
+**GraphTest**
 
+- *shouldAddVertexWithUSerSuppliedStringId*: This is related to how ArangoDB manages docuements' IDs and keys. See [Differences](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Differences)
+- *shouldEvaluateConnectivityPatterns*: This is related to how ArangoDB manages docuements' IDs and keys. See [Differences](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Differences)
 
+**PropertyTest**
+
+ArangoDB does not store exact type information. So when storing an Integer in the DB, it will be retunred as a Long; value wise it is OK, but TinkerPop tests expect the exact type to be returned. We have added a workaround by storing the preceise value's type when storing the properties and then using this information to restore the value when queried. However, for collections and maps we are not storing the type of each element, so we get expected type discrepancies.
+
+- *supportsSerializableValues*: Fails because the mocked class used is not serializable with VPack.
+
+**VertexPropertyTest**
+
+- *shouldAllowIdAssignment* This is related to how ArangoDB manages docuements' IDs and keys. See [Differences](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Differences)
+
+**PropertyTest**
+
+- *supportsMapValues*: This is related to how ArangoDB serializes and de-serializes primitive types. Although we keep track of attribute types, when serializing complex types (e.g. maps) we don't keep track of nested types too.
+- *supportsMixedListValues*: This is related to how ArangoDB serializes and de-serializes primitive types. Although we keep track of attribute types, when serializing complex types (e.g. lists) we don't keep track of nested types too.
+- *supportsSerializableValues*: This is related to how Velocipack handles objec serialization.
+- *supportsUniformListValues*: This is related to how ArangoDB serializes and de-serializes primitive types. Although we keep track of attribute types, when serializing complex types (e.g. lists) we don't keep track of nested types too.
 
 
 

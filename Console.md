@@ -29,7 +29,7 @@ The easiest way to use the ArangoDB provider in the console is to install it fro
 
 
 ```
-gremlin> :install org.arangodb arangodb-tinkerpop-provider 2.0.0-SNAPSHOT
+gremlin> :install org.arangodb arangodb-tinkerpop-provider 2.0.2
 
 ```
 
@@ -75,7 +75,7 @@ Then we can load the graph like this:
 ```
 gremlin>import org.apache.commons.configuration.PropertiesConfiguration
 gremlin>config = new org.apache.commons.configuration.PropertiesConfiguration("/some/path/arango.properties")  
-g = ArangoDBGraph.open(c)
+g = ArangoDBGraph.open(config)
 ```
 
 From there you can use the console to query and modify the graph. 

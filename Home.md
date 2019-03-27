@@ -11,7 +11,7 @@ To add the provider to your project with maven you need to add the following dep
   <dependency>
     <groupId>org.arangodb</groupId>
     <artifactId>arangodb-tinkerpop-provider</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.2</version>
   </dependency>
     ....
 </dependencies>
@@ -21,7 +21,7 @@ The same coordinates can be used with Gradle and any other build system that use
 
 ### Adding Sonatype repository (optional - needed for snapshot versions)
 
-TO be able to use the snapshot versions you need to add the sonatype repository to your pom:
+To be able to use the snapshot versions you need to add the sonatype repository to your pom:
 
 ```XML
 <repositories>
@@ -47,4 +47,5 @@ Before using the provider via Java or the Gremlin Console your ArangoDB instance
 <ul>
 <li><a href="wiki/Build">Building Localy</a></li>
 <li><a href="wiki/Console">Gremlin Console</a></li>
+<li><a href="wiki/Differences">Implementation Details</a></li>
 </ul>
