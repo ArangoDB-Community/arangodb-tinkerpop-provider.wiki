@@ -46,7 +46,7 @@ gremlin> :plugin list
 ==>tinkerpop.credentials
 ==>tinkerpop.tinkergraph[active]
 
-```
+ ```
 
 If not listed, you need to double check that gremlin can access the Sonatype repository.
 
@@ -60,10 +60,10 @@ gremlin> :plugin use tinkerpop.arangodb
 
 ### Loading and ArangoDb Graph
 
-To load an ArangoDBGraph you need an Apache Commons Configuration. The easiest way to have this is to load a properties file with the configuration values. If we create/have a properties files, e.g. `/some/path/arango.properties` with the following content (assuming the appropriate DB and user exists in ArangoDB):
+To load an ArangoDBGraph you need an Apache Commons Configuration. Details on the configuration options are provided in the [Configuration](https://github.com/ArangoDB-Community/arangodb-tinkerpop-provider/wiki/Configuration) wiki. If we create/have a properties files, e.g. `/some/path/arango.properties` with the following content (assuming the appropriate DB and user exists in ArangoDB):
 
 ```
-gremlin.arangodb.conf.graph.name = TinkerPop Graph
+gremlin.arangodb.conf.graph.name = tinkergraph
 gremlin.arangodb.conf.graph.db = tinkerpop
 gremlin.arangodb.conf.arangodb.user = gremlin
 gremlin.arangodb.conf.arangodb.password = gremlin
@@ -79,6 +79,3 @@ g = ArangoDBGraph.open(config)
 ```
 
 From there you can use the console to query and modify the graph. 
-
-
-**Note:** The same conditions on the ArangoDB graph apply as if using the provider from Java, that is, if the graph does not exist a new one will be created, if the vertex and edge information is empty the default "vertex" and "edge" collections will be used (with fully connected graph), etc. 
