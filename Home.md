@@ -45,8 +45,9 @@ Before using the provider via Java or the Gremlin Console your ArangoDB instance
 
 ## More
 <ul>
-<li><a href="wiki/Configuration">Graph Configuration</a></li>
-<li><a href="wiki/Build">Building Localy</a></li>
-<li><a href="wiki/Console">Gremlin Console</a></li>
 <li><a href="wiki/Differences">Implementation Details</a></li>
+<li><a href="wiki/Configuration">Graph Configuration</a></li>
+<li><a href="wiki/Console">Gremlin Console</a></li>
+<li><a href="wiki/Server">Gremlin Server</a></li>
+<li><a href="wiki/Build">Building Localy</a></li>
 </ul>
