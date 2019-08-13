@@ -82,15 +82,16 @@ The list of allowed settings is:
 ## Example
 The following is a properties file for connecting to an ArangoDB in the localhost and using the [modern](http://tinkerpop.apache.org/docs/3.4.1/tutorials/getting-started/) graph schema.
 ```
-graph.db = tinkerpop
-graph.name = modern
-graph.vertex = person
-graph.vertex = software
-graph.edge = knows
-graph.edge = created
-graph.relation = knows:person->person
-graph.relation = created:person->software
-arangodb.hosts = localhost
-arangodb.user = admin
-arangodb.password = admin123
+gremlin.graph = com.arangodb.tinkerpop.gremlin.structure.ArangoDBGraph
+gremlin.arangodb.conf.graph.db = tinkerpop
+gremlin.arangodb.conf.graph.name = modern
+gremlin.arangodb.conf.graph.vertex = person
+gremlin.arangodb.conf.graph.vertex = software
+gremlin.arangodb.conf.graph.edge = knows
+gremlin.arangodb.conf.graph.edge = created
+gremlin.arangodb.conf.graph.relation = knows:person->person
+gremlin.arangodb.conf.graph.relation = created:person->software
+gremlin.arangodb.conf.arangodb.arangodb.hosts = localhost
+gremlin.arangodb.conf.arangodb.arangodb.user = admin
+gremlin.arangodb.conf.arangodb.arangodb.password = admin123
 ```
