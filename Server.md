@@ -30,7 +30,7 @@ where the file *modern-arangodb.properties* would be the example properties file
 ### Example Configuration File
 
 The code below shows a full configuration file for Gremlin server.
-The configuration makes the ArangoDB modern database available as traversal source `graph`.
+The configuration makes the ArangoDB modern database available as traversal source named `modern`.
 
 ```yaml
 host: localhost
@@ -38,7 +38,7 @@ port: 8182
 scriptEvaluationTimeout: 30000
 channelizer: org.apache.tinkerpop.gremlin.server.channel.WebSocketChannelizer
 graphs: {
-  graph: conf/arangodb-modern.properties}
+  modern: conf/arangodb-modern.properties}
 scriptEngines: {
   gremlin-groovy: {
     plugins: { org.apache.tinkerpop.gremlin.server.jsr223.GremlinServerGremlinPlugin: {},
