@@ -91,7 +91,7 @@ gremlin.arangodb.conf.graph.edge = knows
 gremlin.arangodb.conf.graph.edge = created
 gremlin.arangodb.conf.graph.relation = knows:person->person
 gremlin.arangodb.conf.graph.relation = created:person->software
-gremlin.arangodb.conf.arangodb.arangodb.hosts = localhost
-gremlin.arangodb.conf.arangodb.arangodb.user = admin
-gremlin.arangodb.conf.arangodb.arangodb.password = admin123
+gremlin.arangodb.conf.arangodb.hosts = localhost
+gremlin.arangodb.conf.arangodb.user = admin
+gremlin.arangodb.conf.arangodb.password = admin123
 ```
