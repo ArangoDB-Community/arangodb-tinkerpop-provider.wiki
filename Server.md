@@ -21,7 +21,7 @@ The Gremlin Server is configured through a YAML file, as explained [here](http:/
 ```yaml
 ...
 graphs: {
-  modern: some/path/modern-arangodb.properties}
+  graph: some/path/modern-arangodb.properties}
 ...  
 ```
 
