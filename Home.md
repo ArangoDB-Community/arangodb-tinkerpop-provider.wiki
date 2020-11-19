@@ -11,7 +11,7 @@ To add the provider to your project with maven you need to add the following dep
   <dependency>
     <groupId>org.arangodb</groupId>
     <artifactId>arangodb-tinkerpop-provider</artifactId>
-    <version>2.0.2</version>
+    <version>2.0.3</version>
   </dependency>
     ....
 </dependencies>
